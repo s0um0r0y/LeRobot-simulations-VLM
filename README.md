@@ -1,9 +1,11 @@
 # LeRobot-VLA-Object-Manipulation
 VLM + VLA Integration System with LangGraph Memory and LeRobot Simulation and Hardware
 
+![alt text](./assets/Arm%20Demo.gif)
+
 ## System Overview
 
-This document outlines a comprehensive system that integrates Vision Language Models (VLMs) for high-level reasoning with Vision Language Action (VLA) models for motor control, using LangGraph for memory management and LeRobot for simulation.
+This document outlines a comprehensive system that integrates Vision Language Models (VLMs) for high-level reasoning with Vision Language Action (VLA) models for motor control, using LangGraph for memory management and LeRobot.
 
 ## Architecture Components
 
@@ -33,7 +35,7 @@ This document outlines a comprehensive system that integrates Vision Language Mo
   - Real-time inference (20-80Hz)
   - Trajectory planning
 
-### 4. Simulation Environment
+### 4. Simulation Environment and Hardware deployment
 - **Platform**: LeRobot framework
 - **Features**:
   - Multi-embodiment support
@@ -124,27 +126,23 @@ redis  # Redis backend
 - **Simulation**: LeRobot with PyBullet or MuJoCo physics
 
 ### Hardware Requirements
-- **GPU**: NVIDIA A100/H100 for large VLA models
+- **GPU**: NVIDIA A1000 for large VLA models
 - **RAM**: 32-64GB for model loading and memory management
-- **Storage**: SSD recommended for fast memory operations
-- **Network**: Low latency for real-time robot control
-
-### Security and Safety
-- **Input Validation**: Sanitize natural language commands
-- **Action Bounds**: Limit robot motion to safe ranges
-- **Emergency Stops**: Immediate halt capabilities
-- **Access Control**: User authentication and authorization
+- **Storage**: 1TB SSD recommended for fast memory operations
 
 This system provides a robust foundation for building sophisticated robotic systems that combine the reasoning capabilities of large language models with the precise control needed for physical manipulation tasks.
 
 ## Hardware setup instruction
 
-![alt text](./assets/Arm%20Demo.gif)
 ```bash
 NOTE: These instructions are for ubuntu 22.04
 
+git clone https://github.com/huggingface/lerobot.git
+conda install ffmpeg=7.1.1 -c conda-forge
+cd lerobot && pip install -e .
+
 # find the USB port with this command
-conda activate lerobot
+conda activate lerobot && cd lerobot
 lsusb
 lerobot-find-port
 sudo chmod 777 /dev/ttyACM0
@@ -163,4 +161,74 @@ lerobot-teleoperate \
     --teleop.id=my_awesome_leader_arm \
     --robot.cameras="{ front: {type: opencv, index_or_path: /dev/video2, width: 640, height: 480, fps: 30}}" \
     --display_data=true
+
+# to record data for a small VLA dataset
+# 5 episodes as of now need to go till atleast 50
+# Press Right Arrow (→): Early stop the current episode or reset time and move to the next.
+# Press Left Arrow (←): Cancel the current episode and re-record it.
+# Press Escape (ESC): Immediately stop the session, encode videos, and upload the dataset.
+export HF_USER=s0um0r0y
+rm -rf /home/soumoroy/.cache/huggingface/lerobot/s0um0r0y/record-test
+lerobot-record \
+    --robot.type=so101_follower \
+    --robot.port=/dev/ttyACM0 \
+    --robot.id=my_awesome_follower_arm \
+    --robot.cameras="{ front: {type: opencv, index_or_path: /dev/video2, width: 640, height: 480, fps: 30}}" \
+    --teleop.type=so101_leader \
+    --teleop.port=/dev/ttyACM1 \
+    --teleop.id=my_awesome_leader_arm \
+    --display_data=true \
+    --dataset.repo_id=${HF_USER}/record-test \
+    --dataset.num_episodes=50 \
+    --dataset.reset_time_s=10 \
+    --resume=True \
+    --dataset.root=/home/soumoroy/.cache/huggingface/lerobot/s0um0r0y/record-test \
+    --dataset.single_task="Grab the blue bottle and put it in the pink bowl."
+
+# replaying the first episode to check
+lerobot-replay \
+    --robot.type=so101_follower \
+    --robot.port=/dev/ttyACM0 \
+    --robot.id=my_awesome_follower_arm \
+    --dataset.repo_id=${HF_USER}/record-test \
+    --dataset.episode=0 
+
+# setup for smolVLA
+rm -rf outputs/train/my_smolvla
+python src/lerobot/scripts/lerobot_train.py \
+  --policy.path=cijerezg/smolvla-test \
+  --policy.repo_id=${HF_USER}/my_smolvla_model \
+  --dataset.repo_id=${HF_USER}/record-test \
+  --batch_size=64 \
+  --steps=20000 \
+  --output_dir=outputs/train/my_smolvla \
+  --job_name=my_smolvla_training \
+  --policy.device=cuda \
+  --wandb.enable=true
+  --resume=true
+
+# evaluating fine-tuned smolVLA model
+lerobot-record \
+  --robot.type=so101_follower \
+  --robot.port=/dev/ttyACM0 \ 
+  --robot.id=my_awesome_follower_arm \ 
+  --robot.cameras="{ front: {type: opencv, index_or_path: /dev/video2, width: 640, height: 480, fps: 30}}" \
+  --dataset.single_task="Grab the blue bottle and put it in the pink bowl." \ 
+  --dataset.repo_id=${HF_USER}/record-test \  
+  --dataset.episode_time_s=50 \
+  --dataset.num_episodes=10 \
+  # <- Teleop optional if you want to teleoperate in between episodes \
+  # --teleop.type=so101_leader \
+  # --teleop.port=/dev/ttyACM1 \
+  # --teleop.id=my_awesome_leader_arm \
+  --policy.path=HF_USER/FINETUNE_MODEL_NAME 
 ```
+
+## Dataset link for 52 episodes
+
+- lifting blue colour parachute bottle and putting it in the pink bowl 
+https://huggingface.co/datasets/s0um0r0y/record-test/tree/main
+
+## Acknowledgement
+- used smolvla from hugging face
+https://huggingface.co/lerobot/smolvla_base
