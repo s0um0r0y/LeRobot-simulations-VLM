@@ -1,5 +1,5 @@
 # LeRobot-simulations-VLM
-VLM + VLA Integration System with LangGraph Memory and LeRobot Simulation
+VLM + VLA Integration System with LangGraph Memory and LeRobot Simulation and Hardware
 
 ## System Overview
 
@@ -136,3 +136,31 @@ redis  # Redis backend
 - **Access Control**: User authentication and authorization
 
 This system provides a robust foundation for building sophisticated robotic systems that combine the reasoning capabilities of large language models with the precise control needed for physical manipulation tasks.
+
+## Hardware setup instruction
+
+![alt text](./assets/lerobot.jpeg)
+```bash
+NOTE: These instructions are for ubuntu 22.04
+
+# find the USB port with this command
+conda activate lerobot
+lsusb
+lerobot-find-port
+sudo chmod 777 /dev/ttyACM0
+sudo chmod 777 /dev/ttyACM1
+
+# use this command below to find the camera
+lerobot-find-cameras opencv
+
+# teleoperation command with camera
+lerobot-teleoperate \
+    --robot.type=so101_follower \
+    --robot.port=/dev/ttyACM0 \
+    --robot.id=my_awesome_follower_arm \
+    --teleop.type=so101_leader \
+    --teleop.port=/dev/ttyACM1 \
+    --teleop.id=my_awesome_leader_arm \
+    --robot.cameras="{ front: {type: opencv, index_or_path: /dev/video2, width: 640, height: 480, fps: 30}}" \
+    --display_data=true
+```
