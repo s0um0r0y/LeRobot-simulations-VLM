@@ -1,4 +1,4 @@
-# LeRobot-simulations-VLM
+# LeRobot-VLA-Object-Manipulation
 VLM + VLA Integration System with LangGraph Memory and LeRobot Simulation and Hardware
 
 ## System Overview
@@ -139,7 +139,7 @@ This system provides a robust foundation for building sophisticated robotic syst
 
 ## Hardware setup instruction
 
-![alt text](./assets/lerobot.jpeg)
+![alt text](./assets/Arm%20Demo.gif)
 ```bash
 NOTE: These instructions are for ubuntu 22.04
 
