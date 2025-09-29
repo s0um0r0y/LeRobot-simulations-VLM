@@ -208,26 +208,30 @@ python src/lerobot/scripts/lerobot_train.py \
   --resume=true
 
 # evaluating fine-tuned smolVLA model
+# in lerobot_dataset.py change this line below
+# obj.root.mkdir(parents=True, exist_ok=True) # to true
 lerobot-record \
   --robot.type=so101_follower \
   --robot.port=/dev/ttyACM0 \ 
   --robot.id=my_awesome_follower_arm \ 
   --robot.cameras="{ front: {type: opencv, index_or_path: /dev/video2, width: 640, height: 480, fps: 30}}" \
   --dataset.single_task="Grab the blue bottle and put it in the pink bowl." \ 
-  --dataset.repo_id=${HF_USER}/record-test \  
+  --dataset.repo_id=${HF_USER}/eval_blue_bottle_pink_bowl \  
   --dataset.episode_time_s=50 \
   --dataset.num_episodes=10 \
   # <- Teleop optional if you want to teleoperate in between episodes \
-  # --teleop.type=so101_leader \
-  # --teleop.port=/dev/ttyACM1 \
-  # --teleop.id=my_awesome_leader_arm \
-  --policy.path=HF_USER/FINETUNE_MODEL_NAME 
+  --teleop.type=so101_leader \
+  --teleop.port=/dev/ttyACM1 \
+  --teleop.id=my_awesome_leader_arm \
+  --policy.path={HF_USER}/my_smolvla \
+  --display_data=true
 ```
 
-## Dataset link for 52 episodes
+## Dataset and model link for 52 episodes
 
 - lifting blue colour parachute bottle and putting it in the pink bowl 
-https://huggingface.co/datasets/s0um0r0y/record-test/tree/main
+https://huggingface.co/datasets/s0um0r0y/eval_blue_bottle_pink_bowl/tree/main
+https://huggingface.co/s0um0r0y/my_smolvla/tree/main
 
 ## Acknowledgement
 - used smolvla from hugging face
