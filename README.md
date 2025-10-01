@@ -138,7 +138,7 @@ This system provides a robust foundation for building sophisticated robotic syst
 ```bash
 NOTE: These instructions are for ubuntu 22.04
 
-git clone https://github.com/huggingface/lerobot.git
+git clone https://github.com/s0um0r0y/LeRobot-Object-Manipulation-VLM --recurse-submodules .
 conda install ffmpeg=7.1.1 -c conda-forge
 cd lerobot && pip install -e .
 
