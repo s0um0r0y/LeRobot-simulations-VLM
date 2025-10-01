@@ -1,5 +1,7 @@
 # LeRobot-VLA-Object-Manipulation
-VLM + VLA Integration System with LangGraph Memory and LeRobot Simulation and Hardware
+- VLM + VLA Integration System with LangGraph Memory and LeRobot Simulation and Hardware.
+
+- below you see that I have given the language prompt to pick up the blue bottle and place it in the pink bowl using VLA on lerobot SO101 arm
 
 ![alt text](./assets/Arm%20Demo.gif)
 
