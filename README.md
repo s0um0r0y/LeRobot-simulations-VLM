@@ -115,7 +115,7 @@ redis  # Redis backend
 - Scalability improvements
 - Real robot integration
 - Safety and robustness testing
-- Documentation and tutorials
+- Rust based porting
 
 ## Technical Considerations
 
@@ -123,7 +123,6 @@ redis  # Redis backend
 - **VLM**: Claude, GPT-4V, or open-source alternatives
 - **VLA**: OpenVLA-7B, π0, SmolVLA, or custom models  
 - **Memory Backend**: SQLite (development), PostgreSQL (production)
-- **Simulation**: LeRobot with PyBullet or MuJoCo physics
 
 ### Hardware Requirements
 - **GPU**: NVIDIA A1000 for large VLA models
@@ -230,9 +229,15 @@ lerobot-record \
 ## Dataset and model link for 52 episodes
 
 - lifting blue colour parachute bottle and putting it in the pink bowl 
-https://huggingface.co/datasets/s0um0r0y/eval_blue_bottle_pink_bowl/tree/main
-https://huggingface.co/s0um0r0y/my_smolvla/tree/main
+[custom dataset link](https://huggingface.co/datasets/s0um0r0y/eval_blue_bottle_pink_bowl/tree/main)
+- smolVLA fine tuned model [hugging face model link](https://huggingface.co/s0um0r0y/my_smolvla/tree/main)
 
-## Acknowledgement
-- used smolvla from hugging face
-https://huggingface.co/lerobot/smolvla_base
+## Citation
+```
+@article{shukor2025smolvla,
+  title={Smolvla: A vision-language-action model for affordable and efficient robotics},
+  author={Shukor, Mustafa and Aubakirova, Dana and Capuano, Francesco and Kooijmans, Pepijn and Palma, Steven and Zouitine, Adil and Aractingi, Michel and Pascal, Caroline and Russi, Martino and Marafioti, Andres and others},
+  journal={arXiv preprint arXiv:2506.01844},
+  year={2025}
+}
+```
