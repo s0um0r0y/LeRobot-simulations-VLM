@@ -1,13 +1,19 @@
 # LeRobot-VLA-Object-Manipulation
-- VLM + VLA Integration System with LangGraph Memory and LeRobot Simulation and Hardware.
+- VLM + VLA Integration System with LangGraph Memory and LeRobot Simulation and Hardware in rust
 
-- below you see that I have given the language prompt to pick up the blue bottle and place it in the pink bowl using VLA on lerobot SO101 arm
+- below you see that I have given the language prompt to pick up the blue bottle and place it in the pink bowl using smolVLA on lerobot SO101 arm
 
-![alt text](./assets/Arm%20Demo.gif)
+<p align="center">
+<img src="assets/Arm Demo.gif" />
+</p>
 
 ## System Overview
 
-This document outlines a comprehensive system that integrates Vision Language Models (VLMs) for high-level reasoning with Vision Language Action (VLA) models for motor control, using LangGraph for memory management and LeRobot.
+- This document outlines a comprehensive system that integrates Vision Language Models (VLMs) for high-level reasoning with Vision Language Action (VLA) models for motor control, using LangGraph for memory management and LeRobot.
+
+- there are 3 inputs (image, text, robot state) for the model training that has been fine-tuned on the [in the notebook](./integration_scripts/train_smolVLA.ipynb)
+
+![alt text](./assets/arch.png)
 
 ## Architecture Components
 
@@ -233,6 +239,10 @@ lerobot-record \
 - lifting blue colour parachute bottle and putting it in the pink bowl 
 [custom dataset link](https://huggingface.co/datasets/s0um0r0y/eval_blue_bottle_pink_bowl/tree/main)
 - smolVLA fine tuned model [hugging face model link](https://huggingface.co/s0um0r0y/my_smolvla/tree/main)
+
+## Acknowlegement
+
+- I would like to thank [Sai Vishwak](https://github.com/saivishwak) for his guidance and support for this project
 
 ## Citation
 ```
