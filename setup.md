@@ -138,11 +138,6 @@ python -m lerobot.common.datasets.download_dataset \
 ### Memory Backend Configuration
 ```python
 # config/memory_config.py
-MEMORY_BACKENDS = {
-    "sqlite": "sqlite:///memory/checkpoints.sqlite",
-    "postgresql": "postgresql://user:pass@localhost/robotics", 
-    "redis": "redis://localhost:6379/0"
-}
 ```
 
 ## Development Workflow
