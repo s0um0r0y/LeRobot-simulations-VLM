@@ -4,7 +4,7 @@
 
 ### System Requirements
 - **Python**: 3.8+ (recommended 3.10+)
-- **Operating System**: Linux (Ubuntu 20.04+), macOS, or Windows with WSL2
+- **Operating System**: Linux (Ubuntu 22.04)
 - **GPU**: NVIDIA GPU with CUDA support (recommended for VLA models)
 - **RAM**: 16GB+ (32GB+ recommended for large VLA models)
 - **Storage**: 50GB+ free space for models and data
@@ -21,12 +21,6 @@
 # Create conda environment
 conda create -n vlm-vla-system python=3.10
 conda activate vlm-vla-system
-
-# Or use venv
-python -m venv vlm-vla-env
-source vlm-vla-env/bin/activate  # Linux/Mac
-# vlm-vla-env\Scripts\activate  # Windows
-```
 
 ### 2. Install Core Dependencies
 ```bash
@@ -61,7 +55,6 @@ pip install -e .
 # Install additional dependencies for simulation
 pip install gymnasium
 pip install pybullet
-pip install mujoco  # Optional, for advanced physics
 ```
 
 ### 4. Install VLA Model Dependencies
@@ -107,72 +100,11 @@ EOL
 ### 1. Test Basic Setup
 ```python
 # test_setup.py
-import sys
-import importlib
-
-def test_imports():
-    """Test if all required packages are installed"""
-    packages = [
-        'torch', 'transformers', 'langchain', 'langgraph',
-        'PIL', 'cv2', 'numpy'
-    ]
-    
-    for package in packages:
-        try:
-            importlib.import_module(package)
-            print(f"✅ {package} - OK")
-        except ImportError:
-            print(f"❌ {package} - Missing")
-    
-    # Test CUDA availability
-    import torch
-    if torch.cuda.is_available():
-        print(f"✅ CUDA available - GPU: {torch.cuda.get_device_name(0)}")
-    else:
-        print("⚠️  CUDA not available - using CPU")
-
-if __name__ == "__main__":
-    test_imports()
 ```
 
 ### 2. Download and Test VLA Model
 ```python
 # test_vla_model.py
-from transformers import AutoProcessor, AutoModelForVision2Seq
-from PIL import Image
-import torch
-
-def test_vla_model():
-    """Test VLA model loading and inference"""
-    model_name = "openvla/openvla-7b"
-    
-    try:
-        # Load processor
-        processor = AutoProcessor.from_pretrained(model_name, trust_remote_code=True)
-        print("✅ VLA processor loaded")
-        
-        # Load model (this will download ~14GB)
-        model = AutoModelForVision2Seq.from_pretrained(
-            model_name,
-            torch_dtype=torch.bfloat16,
-            low_cpu_mem_usage=True,
-            trust_remote_code=True,
-            device_map="auto"
-        )
-        print("✅ VLA model loaded")
-        
-        # Test inference with dummy data
-        dummy_image = Image.new('RGB', (640, 480), color='red')
-        prompt = "In: What action should the robot take to pick up the red block?\\nOut:"
-        
-        inputs = processor(prompt, dummy_image)
-        print("✅ VLA model test successful")
-        
-    except Exception as e:
-        print(f"❌ VLA model test failed: {e}")
-
-if __name__ == "__main__":
-    test_vla_model()
 ```
 
 ### 3. Initialize LeRobot Environment
@@ -189,33 +121,6 @@ python -m lerobot.common.datasets.download_dataset \
 ### 4. Run the Integrated System
 ```python
 # test_integrated_system.py
-import asyncio
-from integrated_vlm_vla_system import IntegratedSystem, SystemConfig
-
-async def test_system():
-    """Test the complete integrated system"""
-    
-    config = SystemConfig(
-        vlm_model="anthropic:claude-3-5-haiku-latest",
-        memory_db_path="./test_memory.sqlite",
-        debug_mode=True
-    )
-    
-    system = IntegratedSystem(config)
-    
-    # Test basic instruction processing
-    result = await system.process_instruction(
-        "Pick up the red block and place it on the table"
-    )
-    
-    if result["success"]:
-        print("✅ System test successful!")
-        print(f"Generated actions: {result['generated_actions']}")
-    else:
-        print(f"❌ System test failed: {result.get('error')}")
-
-if __name__ == "__main__":
-    asyncio.run(test_system())
 ```
 
 ## Configuration Options
