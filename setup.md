@@ -128,22 +128,11 @@ python -m lerobot.common.datasets.download_dataset \
 ### VLM Configuration
 ```python
 # config/vlm_config.py
-VLM_OPTIONS = {
-    "anthropic": "anthropic:claude-3-5-haiku-latest",
-    "openai": "gpt-4o-mini", 
-    "local": "path/to/local/model"
-}
 ```
 
 ### VLA Model Options
 ```python
 # config/vla_config.py  
-VLA_MODELS = {
-    "openvla-7b": "openvla/openvla-7b",
-    "pi0": "physical-intelligence/pi0",
-    "smolvla": "lerobot/smolvla_base",
-    "custom": "path/to/your/model"
-}
 ```
 
 ### Memory Backend Configuration
