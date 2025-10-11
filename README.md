@@ -234,11 +234,13 @@ lerobot-record \
   --display_data=true
 ```
 
-## Dataset and model link for 52 episodes
+## Custom dataset and model link for 52 episodes
 
 - lifting blue colour parachute bottle and putting it in the pink bowl 
 [custom dataset link](https://huggingface.co/datasets/s0um0r0y/eval_blue_bottle_pink_bowl/tree/main)
-- smolVLA fine tuned model [hugging face model link](https://huggingface.co/s0um0r0y/my_smolvla/tree/main)
+- smolVLA fine tuned model for blue-bottle and pink bowl case [hugging face model link](https://huggingface.co/s0um0r0y/my_smolvla/tree/main)
+- new dataset of lifting a black marker and then putting it in a white bowl [custom dataset link](https://huggingface.co/datasets/s0um0r0y/eval_black_marker_whitebowl_SO101)
+- smolVLA fine tuned model for black marker and white bowl case [hugging face model link](https://huggingface.co/saivishwak/smolvla_v2)
 
 ## Acknowlegement
 
