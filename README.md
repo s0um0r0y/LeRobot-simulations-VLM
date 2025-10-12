@@ -248,6 +248,15 @@ lerobot-record \
 
 ## Citation
 ```
+@misc{soumo_roy_2025,
+	author       = { Soumo Roy and saivishwak },
+	title        = { black_marker_whitebowl_SO101 (Revision b702f88) },
+	year         = 2025,
+	url          = { https://huggingface.co/datasets/s0um0r0y/black_marker_whitebowl_SO101 },
+	doi          = { 10.57967/hf/6677 },
+	publisher    = { Hugging Face }
+}
+
 @article{shukor2025smolvla,
   title={Smolvla: A vision-language-action model for affordable and efficient robotics},
   author={Shukor, Mustafa and Aubakirova, Dana and Capuano, Francesco and Kooijmans, Pepijn and Palma, Steven and Zouitine, Adil and Aractingi, Michel and Pascal, Caroline and Russi, Martino and Marafioti, Andres and others},
