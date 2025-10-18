@@ -1,0 +1,13 @@
+simulation:
+  xml_path: "scene.xml"
+  duration_sec: 30
+  output_video: "simulation_output.mp4"
+
+policy:
+  hf_repo_id: "saivishwak/smolvla_v2"
+  intruction_prompt: "pick up the black marker and place it in the white bowl"
+  frequency_hz: 10
+
+camera:
+  width: 256
+  height: 256
