@@ -2,14 +2,14 @@ import mujoco
 import mediapy as media
 import numpy as np
 import torch
-from lerobot.common.policies.act.modeling_act import ACTPolicy
-from lerobot.common.policies.vla.modeling_vla import VLAPolicy
-from lerobot.common.datasets.lerobot_dataset import LeRobotDataset
+from lerobot.policies.act.modeling_act import ACTPolicy
+from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
+from lerobot.datasets.lerobot_dataset import LeRobotDataset
 from PIL import Image
 import cv2
 import yaml
 
-def load_config(config_path="config/config.yml"):
+def load_config(config_path="/home/soumoroy/LeRobot-simulations-VLM/config/config.yml"):
     with open(config_path, "r") as file:
         return yaml.safe_load(file)
     
@@ -41,7 +41,7 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
     
-    policy = VLAPolicy.from_pretrained(policy_config['hf_repo_id'])
+    policy = SmolVLAPolicy.from_pretrained(policy_config['hf_repo_id'])
     policy.to(device)
     policy.eval()
     
