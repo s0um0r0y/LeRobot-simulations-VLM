@@ -36,6 +36,7 @@ def main():
     except Exception as e:
         print(f"Error loading MuJoCo model: {e}")
         print(f"Please ensure '{sim_config['xml_path']}' exists and is configured correctly.")
+        return
         
     renderer = mujoco.Renderer(model, height=camera_config['height'], width=camera_config['width'])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

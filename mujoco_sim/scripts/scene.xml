@@ -1,6 +1,6 @@
 <mujoco model="s0101_pick_place_scene">
     <compiler angle="radian" autolimits="true"/>
-    <option timestamp="0.002" integrator="RK4"/>
+    <option timestep="0.002" integrator="RK4"/>
 
     <visual>
         <headlight ambient="0.4 0.4 0.4" diffuse="0.8 0.8 0.8" specular="0.1 0.1 0.1"/>
@@ -15,7 +15,7 @@
         <camera name="policy_camera" pos="0.7 0 0.6" zaxis="1 0 0"/>
         <geom name="table" type="box" pos="0.5 0 0" size="0.5 0.5 0.02" rgba="0.8 0.8 0.8 1"/>
         <body pos="0.1 0 0.02">
-            <include file="/home/soumoroy/LeRobot-simulations-VLM/mujoco_sim/URDF/so101_new_calib.xml"/>
+            <include file="../URDF/so101_new_calib.xml"/>
         </body>
 
         <body name="marker" pos="0.5 -0.15 0.035">
