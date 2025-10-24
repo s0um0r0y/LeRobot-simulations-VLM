@@ -1,5 +1,5 @@
 simulation:
-  xml_path: "scene.xml"
+  xml_path: "/home/soumoroy/LeRobot-simulations-VLM/mujoco_sim/scripts/scene.xml"
   duration_sec: 30
   output_video: "simulation_output.mp4"
 
