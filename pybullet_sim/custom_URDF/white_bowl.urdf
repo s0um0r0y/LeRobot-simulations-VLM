@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--The bowl is approximated as a shallow cylinder with radius 8 cm and height 5 cm.
+Color is set to white (rgba="1 1 1 1").-->
+<robot name="white_bowl">
+    <link name="bowl_link">
+        <visual>
+            <geometry>
+                <!-- Approximate bowl as a shallow cylinder -->
+                <cylinder radius="0.08" length="0.05"/>
+            </geometry>
+            <material name="white">
+                <color rgba="1 1 1 1" />
+            </material>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.08" length="0.05"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.2"/>
+            <inertia ixx="0.0004" ixy="0.0" ixz="0.0" iyy="0.0004" iyz="0.0" izz="0.0001"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </inertial>
+    </link>
+</robot>

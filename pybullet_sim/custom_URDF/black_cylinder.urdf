@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- 
+Cylinder length: 0.2 meters (20 cm)
+Cylinder radius: 0.03 meters (3 cm)
+Color is black (RGBA = 0 0 0 1)-->
+<robot name="black_cylinder">
+     <link name="cyliner_link">
+        <visual>
+        <geometry>
+            <cylinder radius="0.02" length="0.03"/>    
+        </geometry>
+        <material name="black">
+            <color rgba="0 0 0 1"/>
+        </material>    
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.02" length="0.03"/>    
+            </geometry>    
+        </collision>
+        <inertial>
+            <mass value="0.5"/>
+            <inertia ixx="0.0005" ixy="0.0" ixz="0.0" iyy="0.0005" iyz="0.0" izz="0.0001"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </inertial>
+     </link>
+</robot>
