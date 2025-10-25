@@ -234,6 +234,11 @@ lerobot-record \
   --display_data=true
 ```
 
+## Pybullet simulation setup (work in progress)
+- see `urdf_testing` to see the environment setup
+
+![alt text](./assets/Screenshot%20from%202025-10-25%2000-30-16.png)
+
 ## Custom dataset and model link for 52 episodes
 
 - lifting blue colour parachute bottle and putting it in the pink bowl 
