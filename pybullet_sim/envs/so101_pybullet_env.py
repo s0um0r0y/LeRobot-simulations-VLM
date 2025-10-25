@@ -4,8 +4,8 @@ from PIL import Image
 from transformers import AutoProcessor, AutoModelForVision2Seq
 
 class SO101PickPlaceEnv:
-    def __init__(self, urdf_path="/home/soumoroy/LeRobot-simulations-VLM/mujoco_sim/URDF/so101_new_calib.urdf",
-                 policy_id="saivishwak/smolvla_v2"):
+    def __init__(self, urdf_path="/home/soumoroy/LeRobot-simulations-VLM/pybullet_sim/URDF/so101_new_calib.urdf",
+                 policy_id="lerobot/smolvla_base"):
         p.connect(p.GUI)
         p.setAdditionalSearchPath(pybullet_data.getDataPath())
         p.resetSimulation()
@@ -13,14 +13,14 @@ class SO101PickPlaceEnv:
         plane = p.loadURDF("plane.urdf")
         
         # need to find URDF for this
-        p.loadURDF("assets/table/table.urdf", [0.5, 0, 0])
+        # p.loadURDF("assets/table/table.urdf", [0.5, 0, 0])
         
         # load objects like black marker and white bowl
-        self.marker_id = p.loadURDF("assets/objects/marker.urdf",[0.6, 0, 0.01])
-        self.bowl_id = p.loadURDF("assets/objects/bowl_white.urdf",[0.7, 0, 0.0])
+        self.marker_id = p.loadURDF("/home/soumoroy/LeRobot-simulations-VLM/pybullet_sim/custom_URDF/black_cylinder.urdf",[0.7, 0, 0.01])
+        self.bowl_id = p.loadURDF("/home/soumoroy/LeRobot-simulations-VLM/pybullet_sim/custom_URDF/white_bowl.urdf",[0.9, 0, 0.0])
         
         # Robot
-        self.robot_id = p.loadURDF(urdf_path, [0, 0, 0], useFixedBase=True)
+        self.robot_id = p.loadURDF(urdf_path, [0.5, 0, 0], useFixedBase=True)
         
         # smolvla policy
         self.processor = AutoProcessor.from_pretrained(policy_id, trust_remote_code=True)

@@ -1,9 +1,9 @@
-from envs.so101_pybullet_env import SO101PickNPlaceEnv
+from envs.so101_pybullet_env import SO101PickPlaceEnv
 import time
 
-env = SO101PickNPlaceEnv(
-    urdf_path="/home/soumoroy/LeRobot-simulations-VLM/pybullet_sim/URDF/so101_new_calib.urdf",
-    policy_id="saivishwak/smolvla_v2"
+env = SO101PickPlaceEnv(
+    urdf_path="/home/soumoroy/LeRobot-simulations-VLM/pybullet_sim/lerobot_URDF/so101_new_calib.urdf",
+    policy_id="lerobot/smolvla_base"
 )
 
 for step in range(1000):
