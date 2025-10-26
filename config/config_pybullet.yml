@@ -1,0 +1,24 @@
+simulation:
+  robot_urdf: "/home/soumoroy/LeRobot-simulations-VLM/pybullet_sim/URDF/so101_new_calib.urdf"
+  marker_urdf: "/home/soumoroy/LeRobot-simulations-VLM/pybullet_sim/custom_URDF/black_cylinder.urdf"
+  bowl_urdf: "/home/soumoroy/LeRobot-simulations-VLM/pybullet_sim/custom_URDF/white_bowl.urdf"
+
+  robot_start_pose: [0.0, 0.0, 0.01]
+  marker_start_pose: [0.5, -0.15, 0.035]
+  bowl_start_pos: [0.5, 0.15, 0.02]
+
+  duration_sec: 30
+  output_video: "pybullet_simulation.mp4"
+
+policy:
+  hf_repo_id: "saivishwak/smolvla_v2"
+  instruction_prompt: "pick up the black marker and place it in the white bowl"
+
+camera:
+  width: 256
+  height: 256
+  target_position: [0.5, 0.0, 0.05]
+  distance: 0.8
+  yaw: 90.0
+  pitch: -30.0
+  roll: 0 
