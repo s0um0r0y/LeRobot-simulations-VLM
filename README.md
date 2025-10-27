@@ -239,6 +239,10 @@ lerobot-record \
 
 ![alt text](./assets/Screenshot%20from%202025-10-25%2000-30-16.png)
 
+- code for the smolVLA is present in `pybullet_sim/envs/run_pybullet_sim.py`
+
+![alt text](./assets/Screenshot%20from%202025-10-28%2001-34-33.png)
+
 ## Custom dataset and model link for 52 episodes
 
 - lifting blue colour parachute bottle and putting it in the pink bowl 
